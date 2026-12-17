@@ -1,0 +1,49 @@
+{
+  "train": {
+    "rows": 900,
+    "label_distribution": {
+      "0": 542,
+      "1": 358
+    },
+    "label_rate": 0.3978,
+    "small_acc": 0.4578,
+    "large_acc": 0.8022,
+    "prepared_file_sha256": "60072e838771ef892479cb34508bb96584a90d9eb95d3e45d387aa657ac4d560"
+  },
+  "validation": {
+    "rows": 300,
+    "label_distribution": {
+      "0": 178,
+      "1": 122
+    },
+    "label_rate": 0.4067,
+    "small_acc": 0.4733,
+    "large_acc": 0.8267,
+    "prepared_file_sha256": "c942a6a6543ba79fe65d9ec15a48e17b331098b4ead6f7ee68473b4607e52ed0"
+  },
+  "test": {
+    "rows": 300,
+    "label_distribution": {
+      "0": 178,
+      "1": 122
+    },
+    "label_rate": 0.4067,
+    "small_acc": 0.46,
+    "large_acc": 0.84,
+    "prepared_file_sha256": "884125aae582638882b6fbc65318377f0c6c13c5542786fc698d5141a14e54b5"
+  },
+  "total_samples": 1500,
+  "columns": [
+    "sample_id",
+    "question",
+    "task",
+    "label",
+    "correctness_small",
+    "correctness_large",
+    "latency_seconds_small",
+    "latency_seconds_large"
+  ],
+  "source_datasets_unchanged": true,
+  "latency_source": "Previously recorded dataset latency",
+  "validation_status": "passed"
+}

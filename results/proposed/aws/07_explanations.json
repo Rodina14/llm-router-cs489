@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What is 1+1?",
+    "lambda": 0.14,
+    "format": "math word problem",
+    "expected_gain_from_large": -0.009,
+    "expected_extra_latency_s": 1.044,
+    "score": -0.155,
+    "route_to": "small"
+  },
+  {
+    "question": "What is the capital of France?\nA) Paris\nB) Rome\nC) Oslo\nD) Madrid",
+    "lambda": 0.14,
+    "format": "multiple choice",
+    "expected_gain_from_large": 0.357,
+    "expected_extra_latency_s": 0.038,
+    "score": 0.351,
+    "route_to": "large"
+  },
+  {
+    "question": "Bronson decides to collect Oak Leaves from around his Neighborhood. He collects 12 on Thursday and 13 on Friday. 20% are Brown and 20% are Green. The rest are yellow. How many yellow leaves does he collect?",
+    "lambda": 0.14,
+    "format": "math word problem",
+    "expected_gain_from_large": 0.389,
+    "expected_extra_latency_s": 2.539,
+    "score": 0.034,
+    "route_to": "large"
+  },
+  {
+    "question": "Carson runs a carpool for five of his friends. The five of them cover all the gas expenses to compensate Carson for his time. Their total commute is 21 miles one way, gas costs $2.50/gallon, Carson's car gets 30 miles/gallon, and they commute to work 5 days a week, 4 weeks a month. How much does each person pay toward gas monthly?",
+    "lambda": 0.14,
+    "format": "math word problem",
+    "expected_gain_from_large": 0.498,
+    "expected_extra_latency_s": 3.231,
+    "score": 0.046,
+    "route_to": "large"
+  }
+]

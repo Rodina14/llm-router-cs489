@@ -1,0 +1,68 @@
+{
+  "validation": {
+    "label_metrics": {
+      "accuracy": 0.5567,
+      "balanced_accuracy": 0.4833,
+      "precision_large": 0.3333,
+      "recall_large": 0.0902,
+      "f1_large": 0.1419,
+      "macro_f1": 0.4215,
+      "roc_auc": 0.527,
+      "always_small_label_accuracy": 0.5933,
+      "actual_large_rate": 0.4067,
+      "predicted_large_rate": 0.11
+    },
+    "confusion_matrix": [
+      [
+        156,
+        22
+      ],
+      [
+        111,
+        11
+      ]
+    ],
+    "router_latency_ms": 0.876705,
+    "router_latency_statistics": {
+      "mean_ms": 0.8767050566605878,
+      "median_ms": 0.844766000227537,
+      "p95_ms": 1.0325137998734137,
+      "std_ms": 0.16637837557444096
+    },
+    "threshold": 0.5,
+    "samples": 300
+  },
+  "test": {
+    "label_metrics": {
+      "accuracy": 0.58,
+      "balanced_accuracy": 0.5068,
+      "precision_large": 0.4375,
+      "recall_large": 0.1148,
+      "f1_large": 0.1818,
+      "macro_f1": 0.4497,
+      "roc_auc": 0.5555,
+      "always_small_label_accuracy": 0.5933,
+      "actual_large_rate": 0.4067,
+      "predicted_large_rate": 0.1067
+    },
+    "confusion_matrix": [
+      [
+        160,
+        18
+      ],
+      [
+        108,
+        14
+      ]
+    ],
+    "router_latency_ms": 0.878876,
+    "router_latency_statistics": {
+      "mean_ms": 0.8788759299992913,
+      "median_ms": 0.845776999994996,
+      "p95_ms": 1.035515349985872,
+      "std_ms": 0.1690755156061138
+    },
+    "threshold": 0.5,
+    "samples": 300
+  }
+}

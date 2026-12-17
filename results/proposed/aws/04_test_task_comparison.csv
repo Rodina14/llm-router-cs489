@@ -1,0 +1,4 @@
+Task,Questions,Small Accuracy (%),Large Accuracy (%),Baseline Accuracy (%),Proposed Accuracy (%),Baseline Latency (s),Proposed Latency (s),Proposed Large Usage (%)
+General Knowledge,100,43.0,83.0,53.0,83.0,0.07325662098359316,0.11051781500456855,100.0
+Mathematics,100,54.0,86.0,54.0,70.0,1.2774953089957126,2.1969055649801157,31.0
+Science,100,41.0,83.0,45.0,83.0,0.11711322700139135,0.16206935700960456,100.0

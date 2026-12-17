@@ -1,0 +1,65 @@
+name: llm-router
+
+services:
+  small-llm-std:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-m","/models/qwen2.5-0.5b-instruct-q4_k_m.gguf","--host","0.0.0.0","--port","8080","--n-gpu-layers","0","--ctx-size","2048","--parallel","1","--threads","1","--alias","small-llm"]
+    volumes:
+      - ../../models/qwen:/models:ro
+    restart: unless-stopped
+
+  large-llm-std:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-m","/models/qwen2.5-3b-instruct-q4_k_m.gguf","--host","0.0.0.0","--port","8080","--n-gpu-layers","0","--ctx-size","2048","--parallel","1","--threads","2","--alias","large-llm"]
+    volumes:
+      - ../../models/qwen:/models:ro
+    restart: unless-stopped
+
+  baseline-router:
+    build:
+      context: ../..
+      dockerfile: deployment/aws/Dockerfile.baseline-router
+    image: llm-router-baseline:aws
+    depends_on:
+      small-llm-std:
+        condition: service_healthy
+      large-llm-std:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
+
+  proposed-router:
+    build:
+      context: ../..
+      dockerfile: deployment/aws/Dockerfile.proposed-router
+    image: llm-router-proposed:aws
+    depends_on:
+      small-llm-std:
+        condition: service_healthy
+      large-llm-std:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
+
+  website:
+    image: llm-router-website:aws
+    environment:
+      WEBSITE_PASSWORD: ${WEBSITE_PASSWORD:?set WEBSITE_PASSWORD}
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      baseline-router:
+        condition: service_healthy
+      proposed-router:
+        condition: service_healthy
+    restart: unless-stopped

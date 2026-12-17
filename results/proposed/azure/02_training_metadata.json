@@ -1,0 +1,27 @@
+{
+  "experiment": "Proposed Contribution",
+  "algorithm": "Expected Utility Routing",
+  "environment": "Azure Cloud Shell",
+  "python_version": "3.12.16",
+  "sklearn_version": "1.10.0",
+  "training_samples": 900,
+  "multiple_choice_samples": 600,
+  "math_samples": 300,
+  "training_seconds": 0.17250305500010654,
+  "multiple_choice_statistics": {
+    "gain": 0.3566666666666667,
+    "ts": 0.06618006032969181,
+    "tl": 0.10443234516540542
+  },
+  "gain_if_small_wrong": 0.7769230769230769,
+  "loss_if_small_correct": 0.02941176470588236,
+  "logistic_regression_C": 1.0,
+  "ridge_alpha": 3.0,
+  "number_of_features": 10,
+  "lambda_optimized": false,
+  "validation_dataset_used": false,
+  "test_dataset_used": false,
+  "latency_source": "Recorded local inference latency",
+  "model_size_bytes": 3409,
+  "train_sha256": "60072e838771ef892479cb34508bb96584a90d9eb95d3e45d387aa657ac4d560"
+}

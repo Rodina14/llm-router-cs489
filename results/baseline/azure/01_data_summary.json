@@ -1,0 +1,47 @@
+{
+  "experiment": "baseline",
+  "execution_environment": "Azure Cloud Shell",
+  "router_dataset_rows": 1200,
+  "train_rows": 900,
+  "validation_rows": 300,
+  "test_rows": 300,
+  "split_counts": {
+    "train": 900,
+    "validation": 300
+  },
+  "label_rate_by_split": {
+    "train": 0.3978,
+    "validation": 0.4067
+  },
+  "test_label_rate": 0.4067,
+  "task_counts": {
+    "General Knowledge": 400,
+    "Science": 400,
+    "Mathematics": 400
+  },
+  "test_task_counts": {
+    "Science": 100,
+    "General Knowledge": 100,
+    "Mathematics": 100
+  },
+  "leakage_checks": {
+    "train_vs_validation": {
+      "overlapping_ids": 0,
+      "overlapping_questions": 0
+    },
+    "train_vs_test": {
+      "overlapping_ids": 0,
+      "overlapping_questions": 0
+    },
+    "validation_vs_test": {
+      "overlapping_ids": 0,
+      "overlapping_questions": 0
+    }
+  },
+  "dataset_fingerprints": {
+    "router_dataset.csv": "2aea95f611c2622fb9ac66756156e7a3f79bee5342654acfb58cf2e2e1a2e970",
+    "final_test_predictions.csv": "1ad3ca917092af8eaa32208d7fe924243ac273df960d809692c762c5a1113ebd"
+  },
+  "latency_source": "Previously recorded dataset latency",
+  "validation_status": "passed"
+}

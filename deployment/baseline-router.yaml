@@ -1,0 +1,66 @@
+{
+  "location": "italynorth",
+  "name": "baseline-router",
+  "type": "Microsoft.App/containerApps",
+  "identity": {
+    "type": "UserAssigned",
+    "userAssignedIdentities": {
+      "/subscriptions/YOUR_SUBSCRIPTION_ID/resourcegroups/YOUR_RESOURCE_GROUP/providers/Microsoft.ManagedIdentity/userAssignedIdentities/YOUR_MANAGED_IDENTITY_NAME": {}
+    }
+  },
+  "properties": {
+    "environmentId": "/subscriptions/YOUR_SUBSCRIPTION_ID/resourceGroups/YOUR_RESOURCE_GROUP/providers/Microsoft.App/managedEnvironments/YOUR_CONTAINER_APPS_ENVIRONMENT",
+    "workloadProfileName": "Consumption",
+    "configuration": {
+      "activeRevisionsMode": "Single",
+      "ingress": {
+        "external": false,
+        "targetPort": 8000,
+        "transport": "auto",
+        "allowInsecure": false
+      }
+    },
+    "template": {
+      "containers": [
+        {
+          "name": "baseline-router",
+          "image": "python:3.12-slim",
+          "command": [
+            "python",
+            "-u",
+            "-c"
+          ],
+          "args": [
+            "import os\nimport sys\nimport json\nimport time\nimport subprocess\nimport urllib.request\nimport urllib.parse\nfrom pathlib import Path\n\nos.makedirs(\"/app\", exist_ok=True)\nos.chdir(\"/app\")\n\nparams = urllib.parse.urlencode({\n    \"resource\": \"https://storage.azure.com/\",\n    \"api-version\": \"2019-08-01\",\n    \"client_id\": os.environ[\"AZURE_CLIENT_ID\"]\n})\n\nrequest = urllib.request.Request(\n    os.environ[\"IDENTITY_ENDPOINT\"] + \"?\" + params,\n    headers={\n        \"X-IDENTITY-HEADER\": os.environ[\"IDENTITY_HEADER\"]\n    }\n)\n\nwith urllib.request.urlopen(request, timeout=30) as response:\n    token = json.load(response)[\"access_token\"]\n\nbase_url = (\n    \"https://YOUR_STORAGE_ACCOUNT.blob.core.windows.net/\"\n    \"project-workspace/\"\n)\n\nfiles = [\n    \"router/requirements.txt\",\n    \"router/baseline.py\",\n    \"router/inference.py\",\n    \"router/live.py\",\n    \"router/api.py\",\n    \"models/baseline/baseline_router.joblib\"\n]\n\nfor file in files:\n    path = Path(file)\n    path.parent.mkdir(parents=True, exist_ok=True)\n\n    request = urllib.request.Request(\n        base_url + file,\n        headers={\n            \"Authorization\": \"Bearer \" + token,\n            \"x-ms-version\": \"2023-11-03\"\n        }\n    )\n\n    for attempt in range(6):\n        try:\n            with urllib.request.urlopen(\n                request, timeout=30\n            ) as response:\n                path.write_bytes(response.read())\n            break\n        except Exception:\n            if attempt == 5:\n                raise\n            time.sleep(5)\n\n    print(\"Downloaded:\", file, flush=True)\n\nsubprocess.check_call([\n    sys.executable, \"-m\", \"pip\", \"install\",\n    \"--no-cache-dir\",\n    \"-r\", \"router/requirements.txt\"\n])\n\nos.execv(sys.executable, [\n    sys.executable, \"-u\", \"-m\", \"router.api\"\n])\n"
+          ],
+          "env": [
+            {
+              "name": "AZURE_CLIENT_ID",
+              "value": "YOUR_MANAGED_IDENTITY_CLIENT_ID"
+            }
+          ],
+          "resources": {
+            "cpu": 0.5,
+            "memory": "1Gi"
+          },
+          "probes": [
+            {
+              "type": "Startup",
+              "httpGet": {
+                "path": "/health",
+                "port": 8000
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 60
+            }
+          ]
+        }
+      ],
+      "scale": {
+        "minReplicas": 0,
+        "maxReplicas": 1
+      }
+    }
+  }
+}

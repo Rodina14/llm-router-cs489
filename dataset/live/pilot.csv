@@ -1,0 +1,161 @@
+sample_id,question,task,label,correctness_small,correctness_large,latency_seconds_small,latency_seconds_large
+mmlu-miscellaneous.val.314,"Please answer with the letter of the correct answer.
+
+What is the colored part of the eye called?
+A) pupil
+B) cochlea
+C) iris
+D) retina
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,0,1,1,0.04286590008996427,0.08081469987519085
+arc-challenge.test.811,"Nutrient runoff can cause algal blooms in waterways. Which genetically modified organisms could help reduce algal blooms?
+A) cows that are modified to require less feed
+B) pigs that are modified to have more fat
+C) corn that is modified to be resistant to herbicides
+D) soybeans that are modified to make their own insecticide
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,0,0,0,0.053810200188308954,0.1194739998318255
+grade-school-math.dev.3233,"Parker wants to find out what the average percentage of kernels that pop in a bag is. In the first bag he makes, 60 kernels pop and the bag has 75 kernels. In the second bag, 42 kernels pop and there are 50 in the bag. In the final bag, 82 kernels pop and the bag has 100 kernels.",Mathematics,1,0,1,1.262040400179103,4.081954000052065
+mmlu-miscellaneous.val.35,"Please answer with the letter of the correct answer.
+
+For what purpose would you use an awl?
+A) to make holes
+B) to shoot ducks
+C) to polish floors
+D) to weigh fruit
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,0,1,1,0.06372259999625385,0.0744150998070836
+grade-school-math.dev.4284,Jeff had 300 pencils and donated 30% of them. Vicki had twice as many pencils as Jeff and donated 3/4 of his pencils. How many pencils are there remaining altogether?,Mathematics,0,1,1,1.5519876999314874,5.382517199963331
+grade-school-math.dev.951,Michonne is inviting her friends to her birthday party. She invites 6 of her friends from school and 12 of her friends from her neighborhood. Each of her friends asks if they can bring two friends along as well. How many people are going to Michonne’s birthday party?,Mathematics,0,0,0,1.2878469000570476,2.7842995000537485
+grade-school-math.dev.6495,"Every tree that Bart cuts down gives him 75 pieces of firewood.  If he burns 5 logs a day from November 1 through February 28, how many trees will he need to cut down?",Mathematics,1,0,1,1.2544986000284553,3.6954226000234485
+arc-challenge.test.774,"Which parts of the plants have the most similar jobs?
+A) flowers and leaves
+B) leaves and stems
+C) branches and flowers
+D) stems and branches
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,0,0,0,0.0619159999769181,0.21872609993442893
+arc-challenge.test.840,"The weight of an object changes at different locations on Earth. Which is a measurement of weight?
+A) 16 N
+B) 20 mL
+C) 45 m
+D) 90°C
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,1,0,1,0.03005030006170273,0.08113999990746379
+mmlu-miscellaneous.val.450,"Please answer with the letter of the correct answer.
+
+In what restaurant can you order a Grand Slam breakfast?
+A) Hardee's
+B) McDonald's
+C) Burger King
+D) Denny's
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,1,0,1,0.052746300119906664,0.06999440002255142
+grade-school-math.dev.6734,"Katrina has 120 cookies to sell at her bakery. She plans to take home any cookies she doesn’t sell by the end of the day. In the morning, she sells 3 dozen cookies. During the lunch rush, she sells 57 cookies. In the afternoon, she sells 16 more cookies. How many cookies does she have left to take home?",Mathematics,0,1,1,1.4560752001125365,3.557564100017771
+arc-challenge.test.37,"Which statement is true about the solar system?
+A) The gas planets are closer to the Sun.
+B) The solid planets are much larger than the gas planets.
+C) The solid planets are closer to the Sun.
+D) The planets are arranged in order of increasing size.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,0,1,1,0.07805030001327395,0.06494199996814132
+arc-challenge.test.698,"In the life cycle of a frog, which of the following best describes what happens after the tadpole stage?
+A) The tail grows and the gills disappear.
+B) The rear legs grow and the lungs disappear.
+C) The lungs develop and the tail becomes shorter.
+D) The gills develop and the front legs appear.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,1,0,1,0.04517659987322986,0.06816459982655942
+grade-school-math.dev.5637,Mrs. Petersons bought 10 tumblers for $45 each. She paid with five $100 bills. How much change will Mrs. Petersons receive?,Mathematics,0,1,1,1.0433914999011904,2.407044099876657
+mmlu-miscellaneous.val.557,"Please answer with the letter of the correct answer.
+
+In weaving, the vertical and horizontal threads in a loom are called the
+A) bobbin and quill
+B) shuttle and paddle
+C) warp and weft
+D) ply and twist
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,0,1,1,0.04986899998039007,0.08552110008895397
+mmlu-miscellaneous.val.657,"Please answer with the letter of the correct answer.
+
+Which of these is not a type of chili pepper?
+A) guajillo
+B) cheyenne
+C) habanero
+D) jalapero
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,0,0,0,0.04411180014722049,0.12682730006054044
+arc-challenge.val.204,"The human body temperature is relatively constant. Which is a feedback mechanism that helps the human body maintain its normal temperature in a cold environment?
+A) The rate of heart beats slows.
+B) The lungs take in additional air.
+C) Water is released from the skin.
+D) Muscles shake in small movements.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,0,0,0,0.04237240017391741,0.09808700019493699
+mmlu-miscellaneous.val.505,"Please answer with the letter of the correct answer.
+
+What is the most popular month for weddings in America?
+A) November
+B) August
+C) May
+D) January
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,0,1,1,0.03267730004154146,0.07356089982204139
+mmlu-miscellaneous.val.719,"Please answer with the letter of the correct answer.
+
+How many pairs of chromosomes are in the genome of a typical person?
+A) 23
+B) 7921
+C) 1
+D) 88
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,1,0,1,0.029214000096544623,0.07029860001057386
+arc-challenge.test.758,"Polar bears are very heavy. About half of a polar bear's mass is fat. How does this adaptation most help a polar bear as it hunts in the Arctic Ocean?
+A) Fat helps the polar bear run on ice.
+B) Fat makes the polar bear large.
+C) Fat makes the polar bear slippery.
+D) Fat helps the polar bear float in water.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,1,0,1,0.08037570002488792,0.08543610014021397
+grade-school-math.dev.3680,"Tirzah has a lot of purses and handbags; in total she has 26 purses and 24 handbags. Half the purses and 1/4 the handbags are fake. If the rest are authentic, how many purses and handbags in total are genuine?",Mathematics,0,1,1,0.9622363999951631,5.351692300057039
+grade-school-math.dev.4362,Phillip is taking a math test and an English test on Monday. The math test has 40 questions and he gets 75% of them right. The English test has 50 questions and he gets 98% of them right. How many total questions does he get right?,Mathematics,0,1,1,0.4682450001128018,4.32237230008468
+arc-challenge.test.64,"Why does sexual reproduction result in more genetic diversity than asexual reproduction?
+A) Traits from two parents are combined.
+B) Offspring come from identical parents.
+C) Offspring grow in different environments.
+D) More organisms reproduce this way.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,0,1,1,0.06056950008496642,0.06560329999774694
+mmlu-miscellaneous.val.604,"Please answer with the letter of the correct answer.
+
+Where is Ghirardelli Square located?
+A) Milan
+B) Washington DC
+C) San Francisco
+D) Rome
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,1,0,1,0.060755299869924784,0.09062150004319847
+arc-challenge.test.439,"It is important to use recycled paper because it
+A) reduces the number of trees cut down.
+B) has a smoother appearance.
+C) creates less pollution.
+D) comes in colors.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,1,0,1,0.052282300079241395,0.17319009988568723
+mmlu-miscellaneous.val.241,"Please answer with the letter of the correct answer.
+
+If you are 'riding fakie' inside a 'half pipe' what are you probably doing?
+A) snowboarding
+B) biking
+C) surfing
+D) skiing
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,1,0,1,0.045690099941566586,0.1534836001228541
+arc-challenge.test.390,"Fertilizers that enter the ocean from farm runoff can cause an increase in
+A) the reproduction of algae.
+B) rainfall.
+C) animal populations.
+D) the evaporation of ocean water.
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation.
+Answer:",Science,0,1,1,0.06347869988530874,0.05958940018899739
+mmlu-miscellaneous.val.291,"Please answer with the letter of the correct answer.
+
+After Prince Charles who is next in line to be the king of England?
+A) Prince William
+B) Prince Andrew
+C) Prince Edward
+D) Fresh Prince
+Print only a single choice  from ""A"" or ""B"" or ""C"" or ""D"" without explanation. Answer:",General Knowledge,1,0,1,0.035120900021865964,0.07218529982492328
+grade-school-math.dev.118,"Jeanette is practicing her juggling. Each week she can juggle 2 more objects than the week before. If she starts out juggling 3 objects and practices for 5 weeks, how many objects can she juggle?",Mathematics,0,0,0,1.2191367999184877,3.3287469998467714
+grade-school-math.dev.1620,"When Michelle makes fresh pasta, she first makes the dough, then she rolls it out and cuts it, and then she hangs it on racks to dry for cooking later. She needs a drying rack for each three pounds of pasta she makes, and it takes two cups of flour to make each pound of pasta dough. She owns three racks right now. How many more drying racks will Michelle need if she makes pasta using three 8-cup bags of flour?",Mathematics,1,0,1,1.0319969998672605,4.726749100023881

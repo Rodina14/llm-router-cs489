@@ -1,0 +1,6 @@
+Math ranking rule,Gain over random mixing (pts),95% CI low,95% CI high
+Random ranking (noise floor),0.040719111823871716,-2.4656396146460673,2.9707059052885456
+Cheapest extra latency first (cost only),-3.1893485605475735,-5.9340452244639295,-0.16412977958505898
+Largest expected gain first (difficulty only),2.3875591532239975,-0.5663550803241459,5.235445427295397
+"Gain per extra second (cost-aware, ours)",2.185520016839261,-0.7487537344634123,5.245219019645309
+Gain per second with TRUE latency (upper bound),2.84025898591699,-0.45252298663089174,6.3182563267388945

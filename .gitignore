@@ -1,0 +1,6 @@
+*.pem
+*.ppk
+*.key
+.env
+*.gguf
+__pycache__/

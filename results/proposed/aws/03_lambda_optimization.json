@@ -1,0 +1,13 @@
+{
+  "lambda": 0.14,
+  "latency_budget_s": 1.0,
+  "validation_samples": 300,
+  "lambda_candidates": 31,
+  "eligible_candidates": 17,
+  "validation_accuracy_percent": 74.66666666666667,
+  "validation_latency_seconds": 0.9064490610035136,
+  "mc_to_large_percent": 100.0,
+  "math_to_large_percent": 38.0,
+  "test_dataset_used": false,
+  "latency_source": "Recorded local inference latency"
+}

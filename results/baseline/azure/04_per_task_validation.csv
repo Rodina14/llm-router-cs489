@@ -1,0 +1,4 @@
+task,n,label_accuracy_pct,router_answer_accuracy_pct,router_avg_latency_s,router_overhead_s,router_avg_system_latency_s,large_selected_pct,small_acc_pct,large_acc_pct
+General Knowledge,100,52.0,57.0,0.0988,0.0009,0.0996,27.0,51.0,81.0
+Mathematics,100,61.0,54.0,1.3464,0.0009,1.3472,2.0,53.0,91.0
+Science,100,54.0,41.0,0.0508,0.0009,0.0517,4.0,38.0,76.0

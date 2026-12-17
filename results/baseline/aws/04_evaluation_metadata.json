@@ -1,0 +1,16 @@
+{
+  "experiment": "Baseline V1",
+  "environment": "AWS EC2 t3.medium (Docker python:3.12-slim)",
+  "model_sha256": "011e44853b74d98675381b0a332643cffdb7611cd9122dda63f3bb2e78bfb28d",
+  "sklearn_version": "1.10.0",
+  "threshold": 0.5,
+  "router_latency_source": "Measured on AWS EC2 t3.medium (Docker python:3.12-slim)",
+  "router_latency_method": "Single-question TF-IDF and predict_proba; one warm-up batch excluded; one timed prediction per question",
+  "llm_inference_latency_source": "Previously recorded local dataset latency",
+  "system_latency_type": "Hybrid estimate, not measured AWS end-to-end",
+  "cost_evaluated": false,
+  "validation_sha256": "c942a6a6543ba79fe65d9ec15a48e17b331098b4ead6f7ee68473b4607e52ed0",
+  "test_sha256": "884125aae582638882b6fbc65318377f0c6c13c5542786fc698d5141a14e54b5",
+  "model_retrained": false,
+  "threshold_optimized_on_test": false
+}

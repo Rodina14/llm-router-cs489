@@ -1,0 +1,70 @@
+{
+  "location": "italynorth",
+  "name": "llm-router-website",
+  "type": "Microsoft.App/containerApps",
+  "identity": {
+    "type": "UserAssigned",
+    "userAssignedIdentities": {
+      "/subscriptions/YOUR_SUBSCRIPTION_ID/resourcegroups/YOUR_RESOURCE_GROUP/providers/Microsoft.ManagedIdentity/userAssignedIdentities/YOUR_MANAGED_IDENTITY_NAME": {}
+    }
+  },
+  "properties": {
+    "environmentId": "/subscriptions/YOUR_SUBSCRIPTION_ID/resourceGroups/YOUR_RESOURCE_GROUP/providers/Microsoft.App/managedEnvironments/YOUR_CONTAINER_APPS_ENVIRONMENT",
+    "workloadProfileName": "Consumption",
+    "configuration": {
+      "activeRevisionsMode": "Single",
+      "ingress": {
+        "external": true,
+        "targetPort": 8000,
+        "transport": "auto",
+        "allowInsecure": false
+      }
+    },
+    "template": {
+      "containers": [
+        {
+          "name": "llm-router-website",
+          "image": "python:3.12-slim",
+          "command": [
+            "python",
+            "-u",
+            "-c"
+          ],
+          "args": [
+            "import os\nimport sys\nimport time\nimport json\nimport urllib.request\nimport urllib.parse\n\nfrom pathlib import Path\n\nROOT = Path(\"/app\")\nROOT.mkdir(parents=True, exist_ok=True)\n\nBASE_URL = (\n    \"https://YOUR_STORAGE_ACCOUNT.blob.core.windows.net/\"\n    \"project-workspace/\"\n)\n\nFILES = [\n    \"website/gateway.py\",\n    \"website/server.py\",\n    \"website/secure_server.py\",\n    \"website/data/comparison.csv\",\n    \"website/static/index.html\",\n    \"website/static/style.css\",\n    \"website/static/app.js\"\n]\n\nCHARTS = [\n    \"05_accuracy_latency_frontier.png\",\n    \"05_lambda_tradeoff.png\",\n    \"08_answer_accuracy.png\",\n    \"08_total_latency.png\",\n    \"08_large_model_usage.png\",\n    \"08_router_overhead.png\",\n    \"08_per_task_accuracy.png\",\n    \"08_ablation_confidence_intervals.png\"\n]\n\nFILES += [\n    \"website/static/charts/\" + name\n    for name in CHARTS\n]\n\n\ndef get_token():\n\n    params = urllib.parse.urlencode({\n        \"api-version\": \"2019-08-01\",\n        \"resource\": \"https://storage.azure.com/\",\n        \"client_id\": os.environ[\"AZURE_CLIENT_ID\"]\n    })\n\n    request = urllib.request.Request(\n        os.environ[\"IDENTITY_ENDPOINT\"] + \"?\" + params,\n        headers={\n            \"X-IDENTITY-HEADER\":\n                os.environ[\"IDENTITY_HEADER\"]\n        }\n    )\n\n    with urllib.request.urlopen(\n        request, timeout=30\n    ) as response:\n\n        return json.load(response)[\"access_token\"]\n\n\ndef download_files():\n\n    token = get_token()\n\n    for file in FILES:\n\n        destination = ROOT / file\n\n        destination.parent.mkdir(\n            parents=True, exist_ok=True\n        )\n\n        request = urllib.request.Request(\n            BASE_URL + urllib.parse.quote(file),\n            headers={\n                \"Authorization\": \"Bearer \" + token,\n                \"x-ms-version\": \"2023-11-03\"\n            }\n        )\n\n        with urllib.request.urlopen(\n            request, timeout=60\n        ) as response:\n\n            destination.write_bytes(response.read())\n\n        print(\"Downloaded:\", file, flush=True)\n\n\nfor attempt in range(6):\n\n    try:\n        download_files()\n        break\n\n    except Exception as error:\n\n        print(\"Download failed:\", error, flush=True)\n\n        if attempt == 5:\n            raise\n\n        time.sleep(10)\n\n\nos.chdir(ROOT)\n\nprint(\"Starting secure website\", flush=True)\n\nos.execv(sys.executable, [\n    sys.executable,\n    \"-u\",\n    \"-m\",\n    \"website.secure_server\"\n])\n"
+          ],
+          "env": [
+            {
+              "name": "AZURE_CLIENT_ID",
+              "value": "YOUR_MANAGED_IDENTITY_CLIENT_ID"
+            },
+            {
+              "name": "WEBSITE_PASSWORD",
+              "secretRef": "website-password"
+            }
+          ],
+          "resources": {
+            "cpu": 0.25,
+            "memory": "0.5Gi"
+          },
+          "probes": [
+            {
+              "type": "Startup",
+              "httpGet": {
+                "path": "/health",
+                "port": 8000
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 3,
+              "failureThreshold": 60
+            }
+          ]
+        }
+      ],
+      "scale": {
+        "minReplicas": 0,
+        "maxReplicas": 1
+      }
+    }
+  }
+}

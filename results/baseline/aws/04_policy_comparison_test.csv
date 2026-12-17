@@ -1,0 +1,5 @@
+policy,answer_accuracy_pct,avg_model_latency_s,router_overhead_s,avg_system_latency_s,large_selected_pct,latency_reduction_vs_large_pct,accuracy_retained_vs_large_pct
+Always small,46.0,0.469,0.0,0.469,0.0,65.9502,54.7619
+Always large,84.0,1.3773,0.0,1.3773,100.0,0.0,100.0
+Baseline V1 router,50.6667,0.4893,0.001,0.4903,10.6667,64.4051,60.3175
+Oracle (true labels),86.6667,0.829,0.0,0.829,40.6667,39.8109,103.1746

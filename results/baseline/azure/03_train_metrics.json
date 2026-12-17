@@ -1,0 +1,26 @@
+{
+  "train": {
+    "accuracy": 0.8289,
+    "balanced_accuracy": 0.7863,
+    "precision_large": 0.9857,
+    "recall_large": 0.5782,
+    "f1_large": 0.7289,
+    "macro_f1": 0.8019,
+    "roc_auc": 0.9849,
+    "majority_class_accuracy": 0.6022,
+    "actual_large_rate": 0.3978,
+    "predicted_large_rate": 0.2333
+  },
+  "validation": {
+    "accuracy": 0.5567,
+    "balanced_accuracy": 0.4833,
+    "precision_large": 0.3333,
+    "recall_large": 0.0902,
+    "f1_large": 0.1419,
+    "macro_f1": 0.4215,
+    "roc_auc": 0.527,
+    "majority_class_accuracy": 0.5933,
+    "actual_large_rate": 0.4067,
+    "predicted_large_rate": 0.11
+  }
+}

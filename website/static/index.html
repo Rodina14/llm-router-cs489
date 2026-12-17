@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cost-Aware LLM Router</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">LLM ROUTER</div>
+    <span class="badge">Amazon Web Services</span>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="eyebrow">CLOUD COMPUTING PROJECT</span>
+        <h1>Cost-Aware LLM Router</h1>
+        <p>
+            Intelligent model selection using accuracy
+            and latency-aware routing.
+        </p>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active"
+                data-page="playground">
+            Live Playground
+        </button>
+
+        <button class="tab"
+                data-page="experiments">
+            Experimental Results
+        </button>
+    </nav>
+
+    <section id="playground" class="page">
+
+        <div class="panel">
+
+            <h2>Ask a Question</h2>
+
+            <label for="router">Routing strategy</label>
+
+            <select id="router">
+                <option value="baseline">
+                    Baseline — TF-IDF + Logistic Regression
+                </option>
+
+                <option value="proposed" selected>
+                    Proposed — Expected Utility Routing
+                </option>
+
+                <option value="compare">
+                    Compare Both Routers
+                </option>
+            </select>
+
+            <label for="question">Question</label>
+
+            <textarea id="question"
+                      placeholder="Enter your question..."
+                      rows="5"></textarea>
+
+            <div class="examples">
+                <button class="example"
+                        data-question="What is 1+1?">
+                    Simple Math
+                </button>
+
+                <button class="example"
+                        data-question="What is the capital of Egypt? A) Cairo B) Paris C) Rome D) London">
+                    Multiple Choice
+                </button>
+
+                <button class="example"
+                        data-question="Ahmed earns $500 and spends 30%. How much remains?">
+                    Word Problem
+                </button>
+            </div>
+
+            <button id="submit" class="primary">
+                Run Inference
+            </button>
+
+            <p id="status" role="status"></p>
+
+        </div>
+
+        <div id="results" class="results"></div>
+
+    </section>
+
+    <section id="experiments" class="page hidden">
+
+        <h2>Held-Out Test Results</h2>
+
+        <p class="muted">
+            300 reviewed test questions.
+            Inference outcomes and latency are replayed from
+            the original dataset. Router overhead is measured
+            on AWS.
+        </p>
+
+        <div id="experiment-metrics"
+             class="metric-grid"></div>
+
+        <div id="experiment-charts"
+             class="chart-grid"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    Amazon EC2 &middot; Qwen 2.5 &middot;
+    Expected Utility Routing
+</footer>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>

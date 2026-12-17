@@ -1,0 +1,6 @@
+models/qwen
+dataset
+results
+reports
+*.zip
+.git

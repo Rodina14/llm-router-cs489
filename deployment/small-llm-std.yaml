@@ -1,0 +1,65 @@
+location: italynorth
+name: small-llm-std
+type: Microsoft.App/containerApps
+
+properties:
+  environmentId: /subscriptions/YOUR_SUBSCRIPTION_ID/resourceGroups/YOUR_RESOURCE_GROUP/providers/Microsoft.App/managedEnvironments/YOUR_CONTAINER_APPS_ENVIRONMENT
+  workloadProfileName: Consumption
+
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      external: false
+      targetPort: 8080
+      transport: auto
+      allowInsecure: false
+
+  template:
+    containers:
+      - name: small-llm
+        image: ghcr.io/ggml-org/llama.cpp:server
+
+        args:
+          - "--hf-repo"
+          - "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+          - "--hf-file"
+          - "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+          - "--host"
+          - "0.0.0.0"
+          - "--port"
+          - "8080"
+          - "--n-gpu-layers"
+          - "0"
+          - "--ctx-size"
+          - "2048"
+          - "--parallel"
+          - "1"
+          - "--threads"
+          - "1"
+          - "--alias"
+          - "small-llm"
+
+        resources:
+          cpu: 1.0
+          memory: 2Gi
+
+        probes:
+          - type: Startup
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+
+          - type: Readiness
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 48
+
+    scale:
+      minReplicas: 0
+      maxReplicas: 1
